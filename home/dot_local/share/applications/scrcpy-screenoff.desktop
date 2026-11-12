@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=scrcpy（画面オフ・音声あり）
+GenericName=Android Remote Control
+Comment=端末の画面を消してミラーリングし、音声も PC に流す
+# 端末側の画面を消し(-S)、USB 接続中はスリープさせない(-w)。adb は環境変数 ADB(.zshenv)で SDK 側を使う
+Exec=scrcpy -S -w
+Icon=scrcpy
+Terminal=false
+Type=Application
+Categories=Utility;RemoteAccess;
+Keywords=adb;android;screen;mirroring;display;control;phone;device;
+StartupNotify=false

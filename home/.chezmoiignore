@@ -12,6 +12,8 @@
 .config/gtk-4.0/**
 .config/wezterm/**
 .config/environment.d/**
+# scrcpy のランチャー項目(wofi から起動する)
+.local/share/applications/scrcpy-*.desktop
 
 # SSH設定は1Passwordエージェント前提のためワークステーション専用
 .ssh/**
