@@ -127,10 +127,9 @@ wlogout
 # Android 実機デバッグ
 android-udev
 
-# Android 画面ミラーリング(scrcpy は CLI、qtscrcpy は GUI)
-# adb は SDK 側を使う(dot_zshenv.tmpl の ADB / QTSCRCPY_ADB_PATH)
+# Android 画面ミラーリング
+# adb は SDK 側を使う(dot_zshenv.tmpl の ADB)
 scrcpy
-qtscrcpy
 
 # 録画・配信(仮想カメラの v4l2loopback は CachyOS カーネルに同梱)
 obs-studio
