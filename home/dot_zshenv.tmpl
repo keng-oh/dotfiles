@@ -49,4 +49,8 @@ export ANDROID_HOME=/opt/android-sdk
 export ANDROID_SDK_ROOT=/opt/android-sdk
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 export PATH="/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/opt/android-sdk/emulator:$PATH"
+# scrcpy / QtScrcpy は依存の android-tools の /usr/bin/adb を使いうる。
+# SDK の adb とバージョンが違うと adb サーバーが互いに落とし合うので SDK 側に揃える
+export ADB=/opt/android-sdk/platform-tools/adb
+export QTSCRCPY_ADB_PATH="$ADB"
 {{ end -}}
