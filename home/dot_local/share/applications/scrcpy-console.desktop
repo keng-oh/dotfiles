@@ -1,0 +1,6 @@
+[Desktop Entry]
+# パッケージ同梱の項目をランチャーから隠す(scrcpy-screenoff.desktop だけ使う)
+Type=Application
+Name=scrcpy-console
+Exec=scrcpy
+NoDisplay=true

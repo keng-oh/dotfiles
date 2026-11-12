@@ -1,9 +1,14 @@
 [Desktop Entry]
-Name=scrcpy（画面オフ・音声あり）
+Name=scrcpy
 GenericName=Android Remote Control
-Comment=端末の画面を消してミラーリングし、音声も PC に流す
-# 端末側の画面を消し(-S)、USB 接続中はスリープさせない(-w)。adb は環境変数 ADB(.zshenv)で SDK 側を使う
-Exec=scrcpy -S -w
+Comment=端末の画面を消してミラーリングする(音声は PC に流す)
+# -S: 端末の画面を消す / -w: USB 接続中はスリープさせない
+# --power-off-on-close: 閉じたあとも端末の画面を消したままにする
+# --shortcut-mod=lalt: scrcpy の既定(lalt,lsuper)だと SUPER+F/H/B/S/R が
+#   Hyprland のバインドと衝突するため Alt に限定する。
+#   kb_options の altwin:swap_alt_win により、物理キーはスペース左隣の外側(Win 刻印)
+# adb は環境変数 ADB(.zshenv)で SDK 側を使う
+Exec=scrcpy -S -w --power-off-on-close --shortcut-mod=lalt
 Icon=scrcpy
 Terminal=false
 Type=Application
