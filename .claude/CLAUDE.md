@@ -64,7 +64,7 @@ chezmoi によるマルチ環境の開発環境設定リポジトリ。実際に
   - `dot_zshrc` / `dot_zshenv.tmpl` - zsh設定・環境変数
     (zshenvのデスクトップ用変数はCachyOS分岐内。サーバーには`LANG`と
     `~/.local/bin`・mise shims の PATH のみ配置)
-  - `dot_config/hypr/` - Hyprland設定(hyprland.conf, powermenu, 壁紙スクリプト)
+  - `dot_config/hypr/` - Hyprland設定(hyprland.lua。0.57 で hyprlang 廃止, powermenu, 壁紙スクリプト)
   - `dot_config/waybar/` `wofi/` `swaync/` - デスクトップUI設定
   - `dot_config/wezterm/` `zellij/` - ターミナル設定
   - `dot_config/fcitx5/` - 日本語入力設定(コピー配置なのでfcitx5が書き込み可能)

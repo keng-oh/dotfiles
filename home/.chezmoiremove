@@ -8,3 +8,6 @@
 
 # 撤去した自作スクリプト(claude-rc: remote-control のセッション開始が不安定なため)
 .local/bin/claude-rc
+
+# Hyprland 0.57 で hyprlang 設定が廃止され hyprland.lua に移行したため
+.config/hypr/hyprland.conf
