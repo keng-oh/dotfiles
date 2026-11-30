@@ -33,4 +33,4 @@ else
   index=$(( (index + 1) % count ))
 fi
 
-hyprctl dispatch focuswindow "address:${addrs[$index]}" >/dev/null
+hyprctl dispatch "hl.dsp.focus({ window = \"address:${addrs[$index]}\" })" >/dev/null

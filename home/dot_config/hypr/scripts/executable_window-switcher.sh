@@ -59,5 +59,5 @@ selected=$(printf '%s' "${display%$'\n'}" | wofi \
   --style "$style")
 
 if [ -n "${selected:-}" ] && [ -n "${addr_of[$selected]:-}" ]; then
-  hyprctl dispatch focuswindow "address:${addr_of[$selected]}" >/dev/null
+  hyprctl dispatch "hl.dsp.focus({ window = \"address:${addr_of[$selected]}\" })" >/dev/null
 fi
