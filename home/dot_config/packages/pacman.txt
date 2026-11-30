@@ -134,3 +134,6 @@ scrcpy
 # 録画・配信(仮想カメラの v4l2loopback は CachyOS カーネルに同梱)
 obs-studio
 obs-studio-plugin-browser
+
+# リモートデスクトップ(自宅 Windows の Sunshine に接続)
+moonlight-qt
