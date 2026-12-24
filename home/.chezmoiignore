@@ -31,6 +31,8 @@
 .chezmoiscripts/40-android-sdk.sh
 .chezmoiscripts/50-sddm-theme.sh
 .chezmoiscripts/60-dconf.sh
+.chezmoiscripts/75-obs-ndi.sh
+.chezmoiscripts/80-ufw-ndi.sh
 {{ end }}
 
 {{ if and (eq .chezmoi.osRelease.id "cachyos") (env "CI") }}

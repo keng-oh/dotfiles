@@ -68,7 +68,8 @@ dotfiles/
 - 公式リポジトリ(CachyOS 含む)→ `home/dot_config/packages/pacman.txt`
 - AUR のみ → `home/dot_config/packages/aur.txt`
 - リストに追記して `make switch` すると自動でインストールされる
-- Tailscale のみ公式スクリプト経由(`run_once_after_20-tailscale.sh`)
+- Tailscale は公式スクリプト経由(`run_once_after_20-tailscale.sh`)
+- OBS の NDI プラグインは版を固定するため専用スクリプト(`run_onchange_after_75-obs-ndi.sh`)
 
 ## キーバインド(Hyprland)
 
