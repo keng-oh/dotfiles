@@ -11,3 +11,15 @@
 
 # Hyprland 0.57 で hyprlang 設定が廃止され hyprland.lua に移行したため
 .config/hypr/hyprland.conf
+
+# 撤去した skill と、それらが使っていた issue-flow の規約・スクリプト
+.claude/issue-flow
+.claude/skills/code-explain
+.claude/skills/issue-implement
+.claude/skills/issue-plan
+.claude/skills/issue-refine
+.claude/skills/issue-review
+.claude/skills/issue-roadmap
+.claude/skills/issue-run
+.claude/skills/issue-setup
+.claude/skills/wiki-tidy
