@@ -99,6 +99,7 @@ chezmoiのソースディレクトリはこのリポジトリ自体
 - `make diff` (= `chezmoi diff`) - 適用される差分を確認
 - `make update` - リポジトリ + パッケージ更新(CachyOS は paru、Debian/Ubuntu 系は apt + mise)
 - `make install` - 初回セットアップ(新規マシン)
+- `make lint` - シェルスクリプトを shellcheck で検査(CI でも両環境で実行)
 
 ## 実行環境の前提
 
