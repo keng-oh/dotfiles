@@ -7,7 +7,7 @@ chezmoi によるマルチ環境の開発環境設定リポジトリ。実際に
   apt に無いものは mise
 
 環境の判定は `.chezmoi.osRelease.id` が `cachyos` かどうかで行う。
-(以前は Nix + Home Manager 管理。移行中の手順は `MIGRATION.md` 参照)
+(以前は Nix + Home Manager 管理)
 
 **単一OSを前提にしないこと。** 詳細は「実行環境の前提」を参照。
 
@@ -79,14 +79,12 @@ chezmoi によるマルチ環境の開発環境設定リポジトリ。実際に
   - `dot_claude/rules/` - ファイル種別ごとの規約(`paths:` に合うファイルを触ったときだけ読まれる)
   - `dot_claude/output-styles/` - 出力スタイル。既定では使わず、`/config` で選んだときだけ有効
   - `dot_claude/skills/` - Claude Code のユーザー skill(全環境に配布)
-    - `issue-*` / `wiki-tidy` - GitHub ISSUE ドリブン開発用。共通規約とスクリプトは
-      `dot_claude/issue-flow/`(`conventions.md` が仕様の正)
   - `.chezmoiscripts/` - セットアップスクリプト(run_once/run_onchange)
   - `.chezmoiignore` - **環境ごとの配置除外はすべてここに集約**
-  - `.chezmoiremove` - 旧Home Manager残骸の削除リスト
+  - `.chezmoiremove` - 配布をやめたファイルの削除リスト(ソースから消すだけでは配布先に残る)
 - `doc/` - メモ・調査記録
-  - `<マシン名>.md` - 配布先マシンごとの情報(下記「配布先マシン」参照)
-  - `system-changes/` - リポジトリ外の変更台帳(1変更1ファイル)
+  - `<マシン名>.md` - 配布先マシンごとの情報(必要になったら作る。下記「配布先マシン」参照)
+  - `system-changes/` - リポジトリ外の変更台帳(1変更1ファイル。最初の記録時に作る)
   - `templates/` - 台帳エントリ・調査メモのテンプレート
 - `wallpapers/` - 壁紙(スクリプトから `~/repos/dotfiles/wallpapers` 参照)
 - `init.sh` - 新規マシン用ブートストラップ
@@ -118,17 +116,15 @@ Ubuntu / Pop!_OS、Raspberry Pi OS、macOS などが対象になりうる。
 
 ### 配布先マシン
 
-実際に dotfiles を展開しているマシンは `doc/` に1台1ファイルで記録する。
-**そのマシンで作業する前に該当ファイルを読むこと。** OS 固有の挙動だけでなく、
-「なぜこうなっているか」(意図的に管理外にしている設定など) が書いてある。
+実際に dotfiles を展開しているマシン:
 
-| ファイル | マシン | 環境 |
-|---|---|---|
-| [`doc/proxmox.md`](../doc/proxmox.md) | `pve01` | Proxmox VE 8 / Debian 12 / amd64。自宅サーバー。root運用 |
-| [`doc/raspberrypi.md`](../doc/raspberrypi.md) | `rpi-home` | Debian 13 trixie / arm64 |
+| マシン | 環境 |
+|---|---|
+| `pve01` | Proxmox VE 8 / Debian 12 / amd64。自宅サーバー。root運用 |
+| `rpi-home` | Debian 13 trixie / arm64 |
 
-デスクトップ (CachyOS) は本ファイルが前提にしている環境なので個別ファイルは無い。
-新しいマシンに展開したら、ここに1行足して `doc/<マシン名>.md` を作る。
+新しいマシンに展開したら、ここに1行足す。マシン固有の注意点があれば
+`doc/<マシン名>.md` に書き、**そのマシンで作業する前に読む**(現在は1つも無い)。
 書く内容は「そのマシンで dotfiles がどう振る舞うか」と「ハマりどころ」に絞り、
 **そのマシンの上で動かしているサービスの構成は書かない**(このリポジトリの管轄外)。
 
@@ -178,8 +174,8 @@ chezmoi で管理できない場所(`/etc/` 配下、bootloader設定、systemd�
 「いつ・何を・なぜ変えたか」が完全に失われる。数日後に自分が見ても、
 別のセッションのアシスタントが見ても、経緯を再現できなくなる。
 
-`doc/templates/system-change.md` をコピーし、`YYYY-MM-DD-<対象>.md` として作成する。
-運用の詳細は `doc/system-changes/README.md` を参照。記載する内容:
+`doc/templates/system-change.md` をコピーし、`doc/system-changes/YYYY-MM-DD-<対象>.md`
+として作成する(ディレクトリが無ければ作る)。記載する内容:
 
 - 日時 / 対象 / 状態(適用済み・適用待ち・撤去済み)
 - 実際に書き込んだ値やコマンド
@@ -191,7 +187,7 @@ chezmoi で管理できない場所(`/etc/` 配下、bootloader設定、systemd�
 試して駄目だった記録には、同じ道を再び辿らせない価値がある。
 
 調査が長期化する案件は、`doc/templates/investigation.md` を使って `doc/` 直下に
-個別のメモを作る(例: `doc/xps-crash-2026-08.md`)。台帳とは重複させず、参照させる。
+個別のメモを作る(命名: `<対象>-<問題>-YYYY-MM.md`)。台帳とは重複させず、参照させる。
 
 
 ## パッケージ管理の方針

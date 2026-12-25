@@ -9,6 +9,6 @@ sudo usermod -aG docker "${USER:-$(id -un)}" 2>/dev/null || true
 # Android 実機デバッグ用（android-udev）
 sudo usermod -aG adbusers "${USER:-$(id -un)}" 2>/dev/null || true
 
-# swayncはhyprland.confのexec-onceで起動するため、
+# swayncはhyprland.luaの自動起動(hyprland.start)で起動するため、
 # pacmanパッケージ同梱のsystemdユニットとの二重起動を防ぐ
 systemctl --user mask swaync.service 2>/dev/null || true

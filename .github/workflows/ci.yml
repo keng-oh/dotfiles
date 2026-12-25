@@ -32,6 +32,7 @@ jobs:
           # サーバープロファイルではデスクトップ系・SSH設定が除外されている
           test ! -e ~/.config/hypr
           test ! -e ~/.config/waybar
+          test ! -e ~/.config/wlogout
           test ! -e ~/.config/fcitx5
           test ! -e ~/.ssh/config
           # delta設定はArch専用(無い環境でgitが壊れないこと)
@@ -64,8 +65,9 @@ jobs:
           set -eux
           # デスクトップ設定一式が配置されている
           test -f ~/.zshrc
-          test -f ~/.config/hypr/hyprland.conf
+          test -f ~/.config/hypr/hyprland.lua
           test -f ~/.config/hypr/hypridle.conf
+          test -x ~/.config/hypr/scripts/launcher.sh
           test -x ~/.config/hypr/scripts/powermenu.sh
           test -f ~/.config/waybar/config
           test -f ~/.config/fcitx5/config

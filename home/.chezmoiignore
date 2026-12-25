@@ -7,6 +7,7 @@
 .config/waybar/**
 .config/wofi/**
 .config/swaync/**
+.config/wlogout/**
 .config/fcitx5/**
 .config/gtk-3.0/**
 .config/gtk-4.0/**
@@ -18,13 +19,6 @@
 # SSH設定は1Passwordエージェント前提のためワークステーション専用
 .ssh/**
 
-# 1Password(op)で秘密を取得するためワークステーション専用
-# (systemdユニットもデスクトップ通知・GDriveマウント用途なので併せて除外)
-.config/ntfy/**
-.config/rclone/**
-.config/systemd/user/ntfy-client.service
-.config/systemd/user/rclone-gdrive.service
-
 # Arch専用セットアップスクリプト
 .chezmoiscripts/00-multilib.sh
 .chezmoiscripts/30-services.sh
@@ -35,10 +29,10 @@
 .chezmoiscripts/80-ufw-ndi.sh
 {{ end }}
 
-{{ if and (eq .chezmoi.osRelease.id "cachyos") (env "CI") }}
-# ---- CI(GitHub Actions)では配置しない ----
-# 1Password(op)が無いため、onepasswordRead を使うテンプレートの展開で apply 全体が失敗する。
-# 非CachyOS では上のブロックで既に除外されている
+{{ if or (ne .chezmoi.osRelease.id "cachyos") (env "CI") }}
+# ---- 1Password(op)が使える環境専用。サーバーと CI(GitHub Actions)には配置しない ----
+# op が無いと、onepasswordRead を使うテンプレートの展開で apply 全体が失敗する。
+# (systemdユニットもデスクトップ通知・GDriveマウント用途なので併せて除外)
 .config/ntfy/**
 .config/rclone/**
 .config/systemd/user/ntfy-client.service

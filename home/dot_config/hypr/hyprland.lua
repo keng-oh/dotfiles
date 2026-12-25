@@ -34,8 +34,9 @@ local runtime = os.getenv("XDG_RUNTIME_DIR")
 hl.env("GNOME_KEYRING_CONTROL", runtime .. "/keyring")
 hl.env("SSH_AUTH_SOCK", runtime .. "/keyring/ssh")
 
+-- デスクトップ用の環境変数はここで定義する(ターミナルのシェルにも引き継がれる)。
+-- LC_ALL を設定しない理由は dot_zshenv.tmpl を参照
 hl.env("LANG", "ja_JP.UTF-8")
-hl.env("LC_ALL", "ja_JP.UTF-8")
 
 -- 日本語入力(fcitx5)
 hl.env("GTK_IM_MODULE", "fcitx")
@@ -48,6 +49,7 @@ hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("GTK_THEME", "adw-gtk3-dark")
 hl.env("COLOR_SCHEME", "prefer-dark")
 hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 -- Electronアプリ(Discord等)をネイティブWaylandで起動させる
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
@@ -205,9 +207,6 @@ hl.bind(key("S", MS), hl.dsp.window.move({ workspace = "special:magic" }))
 -- クリップボード履歴
 hl.bind(key("V", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-history.sh"))
 
--- スクリーンロック(CTRL+L に変更:$mod+l はフォーカス移動と競合するため)
-hl.bind(key("L", MC), hl.dsp.exec_cmd("hyprlock"))
-
 -- vim キーの方向
 local dirs = { H = "left", L = "right", K = "up", J = "down" }
 
@@ -217,7 +216,7 @@ for k, d in pairs(dirs) do
     hl.bind(key(k, MS), hl.dsp.window.move({ direction = d }))
 end
 
--- ウィンドウをワークスペースへサイレント移動
+-- ウィンドウを前後のワークスペースへ移動
 hl.bind(key("H", MC), hl.dsp.window.move({ workspace = "-1" }))
 hl.bind(key("L", MC), hl.dsp.window.move({ workspace = "+1" }))
 

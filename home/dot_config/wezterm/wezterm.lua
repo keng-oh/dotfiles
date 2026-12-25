@@ -16,7 +16,6 @@ config.font = wezterm.font_with_fallback({
 config.font_size = 12.0
 
 -- デフォルトシェルをzshに設定
-local home = os.getenv('HOME')
 config.default_prog = { '/usr/bin/zsh', '-l' }
 
 -- フロントエンド設定（EGLエラー対策）
