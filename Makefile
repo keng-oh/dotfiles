@@ -1,4 +1,4 @@
-.PHONY: help install switch diff update doctor git-push
+.PHONY: help install switch diff update doctor lint
 
 # デフォルトターゲット
 .DEFAULT_GOAL := help
@@ -44,9 +44,14 @@ update: ## リポジトリとパッケージを更新して設定を適用
 doctor: ## chezmoiの状態を診断
 	@chezmoi doctor
 
-git-push: ## Gitにコミット＆プッシュ
-	@cd $(CONFIG_DIR) && \
-		git add . && \
-		git commit -m "Update: $$(date +%Y-%m-%d)" && \
-		git push
-	@echo "✓ GitHubにプッシュしました"
+lint: ## シェルスクリプトを検査(shellcheck が必要)
+	@shellcheck init.sh home/.chezmoiscripts/*.sh \
+		home/dot_config/*/scripts/executable_*.sh \
+		home/dot_claude/skills/*/scripts/executable_*.sh \
+		home/dot_claude/modify_settings.json
+	@# テンプレートは、実行している環境向けに展開した結果を検査する
+	@for f in home/.chezmoiscripts/*.sh.tmpl; do \
+		echo "==> $$f"; \
+		chezmoi execute-template --source "$(CURDIR)" < "$$f" | shellcheck - || exit 1; \
+	done
+	@echo "✓ 問題なし"

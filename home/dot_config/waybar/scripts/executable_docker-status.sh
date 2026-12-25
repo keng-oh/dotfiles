@@ -37,4 +37,4 @@ tooltip=$(printf '%s' "$running" \
   | tr -d '\n' \
   | sed -e 's/\\n$//')
 
-echo "{\"text\": \"$icon\", \"class\": \"$class\", \"tooltip\": \"稼働中 ${count}件\\n\\n${tooltip}\"}"
+printf '%s\n' "{\"text\": \"$icon\", \"class\": \"$class\", \"tooltip\": \"稼働中 ${count}件\\n\\n${tooltip}\"}"

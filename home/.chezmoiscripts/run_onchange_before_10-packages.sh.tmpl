@@ -8,20 +8,41 @@ set -euo pipefail
 pkgdir="{{ .chezmoi.sourceDir }}/dot_config/packages"
 
 {{ if eq .chezmoi.osRelease.id "cachyos" -}}
+# リストのうち、まだ入っていないパッケージだけを出す
+missing() {
+  grep -vE '^\s*(#|$)' "$1" | grep -vxFf <(pacman -Qq) || true
+}
+
+pacman_missing=$(missing "$pkgdir/pacman.txt")
+
+# AURビルドはrootでは実行できないため、CI(rootコンテナ)ではスキップされる
+aur_missing=""
+if command -v paru >/dev/null 2>&1 && [ "$(id -u)" != "0" ]; then
+  aur_missing=$(missing "$pkgdir/aur.txt")
+else
+  echo "!! paru が無いかroot実行のため、AURパッケージはスキップしました" >&2
+fi
+
+# 全体の更新は make update の役割。リストのコメント変更や削除だけで
+# カーネルまで更新されないよう、足りないものがあるときだけ同期・更新する
+if [ -z "$pacman_missing$aur_missing" ]; then
+  echo "==> パッケージはすべて導入済み"
+  exit 0
+fi
+
 # ローリングリリースではDBが古いままの -S はミラー404や部分更新を招くため、
 # インストール前に必ず全体を同期・更新する
 echo "==> pacman: データベース同期 + システム更新"
 sudo pacman -Syu --noconfirm
 
-echo "==> pacman: 公式パッケージをインストール中"
-grep -vE '^\s*(#|$)' "$pkgdir/pacman.txt" | sudo pacman -S --needed --noconfirm -
+if [ -n "$pacman_missing" ]; then
+  echo "==> pacman: 公式パッケージをインストール中"
+  printf '%s\n' "$pacman_missing" | sudo pacman -S --needed --noconfirm -
+fi
 
-# AURビルドはrootでは実行できないため、CI(rootコンテナ)ではスキップされる
-if command -v paru >/dev/null 2>&1 && [ "$(id -u)" != "0" ]; then
+if [ -n "$aur_missing" ]; then
   echo "==> paru: AURパッケージをインストール中"
-  grep -vE '^\s*(#|$)' "$pkgdir/aur.txt" | paru -S --needed --noconfirm -
-else
-  echo "!! paru が無いかroot実行のため、AURパッケージはスキップしました" >&2
+  printf '%s\n' "$aur_missing" | paru -S --needed --noconfirm -
 fi
 {{- else -}}
 echo "==> apt: パッケージをインストール中"

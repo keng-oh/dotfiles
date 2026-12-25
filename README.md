@@ -40,6 +40,7 @@ make switch    # 設定を適用(= chezmoi apply)
 make diff      # 適用される差分を確認(= chezmoi diff)
 make update    # リポジトリ + パッケージ更新(paru または apt + mise)
 make doctor    # chezmoi の状態診断
+make lint      # シェルスクリプトの検査(shellcheck が必要)
 ```
 
 エイリアス: `cza`(apply) / `czd`(diff) / `dots`(ソースディレクトリへ移動) / `update`(paru -Syu)
@@ -72,6 +73,7 @@ dotfiles/
 - AUR のみ → `home/dot_config/packages/aur.txt`
 - Debian / Ubuntu 系 → `home/dot_config/packages/apt.txt`(apt に無いものは `home/dot_config/mise/config.toml`)
 - リストに追記して `make switch` すると自動でインストールされる
+  (Arch 系では、未導入のものがあるときだけシステム全体の更新も行う)
 - Tailscale は公式スクリプト経由(`run_once_after_20-tailscale.sh`)
 - OBS の NDI プラグインは版を固定するため専用スクリプト(`run_onchange_after_75-obs-ndi.sh`)
 

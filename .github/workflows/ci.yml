@@ -18,6 +18,9 @@ jobs:
       - name: Install chezmoi
         run: sh -c "$(curl -fsSL get.chezmoi.io)" -- -b /usr/local/bin
 
+      - name: Lint
+        run: make lint
+
       - name: chezmoi apply
         run: chezmoi apply --source "$GITHUB_WORKSPACE" --verbose
 
@@ -53,9 +56,12 @@ jobs:
       USER: root
     steps:
       - name: Install prerequisites
-        run: pacman -Syu --noconfirm sudo git chezmoi
+        run: pacman -Syu --noconfirm sudo git chezmoi make shellcheck
 
       - uses: actions/checkout@v4
+
+      - name: Lint
+        run: make lint
 
       - name: chezmoi apply
         run: chezmoi apply --source "$GITHUB_WORKSPACE" --verbose
