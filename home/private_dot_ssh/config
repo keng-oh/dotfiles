@@ -12,12 +12,12 @@ Host pve01
   Port 22
   User root
 
-Host pve01-develop
-  HostName 192.168.2.101
+Host dokploy
+  HostName 192.168.2.102
   IdentitiesOnly yes
   IdentityFile ~/.ssh/proxmox_dev.pub
   Port 22
-  User dev
+  User ops
 
 Host rpi-home
   HostName rpi-home.tail0e4dda.ts.net
