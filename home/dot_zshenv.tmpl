@@ -31,16 +31,10 @@ fi
 # サーバー・Raspberry Pi では実体が無く、JAVA_HOMEのように
 # 誤ったパスを指すと逆に壊れるため配置しない
 
-# 日本語入力（fcitx5）
-export GTK_IM_MODULE=fcitx
-export QT_IM_MODULE=fcitx
-export XMODIFIERS=@im=fcitx
-export SDL_IM_MODULE=fcitx
-export GLFW_IM_MODULE=ibus
+# 日本語入力（fcitx5）や Qt のテーマなど、GUI アプリ向けの変数は hyprland.lua で定義する
 
 # テーマ
 export GTK2_RC_FILES="$HOME/.gtkrc-2.0"
-export QT_QPA_PLATFORMTHEME=gtk3
 
 # Flutter / Android 開発
 # FlutterはWeb開発時に "google-chrome" を探すが、実体は google-chrome-stable

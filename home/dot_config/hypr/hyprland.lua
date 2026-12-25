@@ -34,8 +34,9 @@ local runtime = os.getenv("XDG_RUNTIME_DIR")
 hl.env("GNOME_KEYRING_CONTROL", runtime .. "/keyring")
 hl.env("SSH_AUTH_SOCK", runtime .. "/keyring/ssh")
 
+-- デスクトップ用の環境変数はここで定義する(ターミナルのシェルにも引き継がれる)。
+-- LC_ALL を設定しない理由は dot_zshenv.tmpl を参照
 hl.env("LANG", "ja_JP.UTF-8")
-hl.env("LC_ALL", "ja_JP.UTF-8")
 
 -- 日本語入力(fcitx5)
 hl.env("GTK_IM_MODULE", "fcitx")
@@ -48,6 +49,7 @@ hl.env("XCURSOR_THEME", "Adwaita")
 hl.env("GTK_THEME", "adw-gtk3-dark")
 hl.env("COLOR_SCHEME", "prefer-dark")
 hl.env("QT_QPA_PLATFORM", "wayland")
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 -- Electronアプリ(Discord等)をネイティブWaylandで起動させる
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
@@ -187,6 +189,7 @@ local M       = mod
 local MS      = mod .. " + SHIFT"
 local MC      = mod .. " + CTRL"
 local MA      = mod .. " + ALT"
+local MCS     = mod .. " + CTRL + SHIFT"
 
 -- アプリ起動
 hl.bind(key("Return", M), hl.dsp.exec_cmd(terminal))
@@ -217,9 +220,9 @@ for k, d in pairs(dirs) do
     hl.bind(key(k, MS), hl.dsp.window.move({ direction = d }))
 end
 
--- ウィンドウをワークスペースへサイレント移動
-hl.bind(key("H", MC), hl.dsp.window.move({ workspace = "-1" }))
-hl.bind(key("L", MC), hl.dsp.window.move({ workspace = "+1" }))
+-- ウィンドウを前後のワークスペースへ移動(SUPER+CTRL+L はロックなので SHIFT も足す)
+hl.bind(key("H", MCS), hl.dsp.window.move({ workspace = "-1" }))
+hl.bind(key("L", MCS), hl.dsp.window.move({ workspace = "+1" }))
 
 -- ウィンドウリサイズ(リピート可)
 hl.bind(key("H", MA), hl.dsp.window.resize({ x = -30, y = 0,   relative = true }), { repeating = true })
