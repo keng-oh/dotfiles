@@ -4,7 +4,8 @@
 # 目的のウィンドウを目で探したいときはこちらを使う。
 set -euo pipefail
 
-style="$HOME/.config/wofi/switcher-style.css"
+# 共通の style.css に、この一覧だけの差分(switcher-style.css)を重ねたもの
+style="${XDG_RUNTIME_DIR:-/tmp}/wofi-window-switcher.css"
 
 # wofiのdmenuモードは選択履歴をキャッシュし、よく選んだ項目を先頭へ繰り上げる。
 # ウィンドウ一覧では並び順が崩れて邪魔なので、毎回消してから使う。
@@ -17,6 +18,7 @@ rm -f "$cache"
 if pkill -f -- "--style $style" 2>/dev/null; then
   exit 0
 fi
+cat "$HOME/.config/wofi/style.css" "$HOME/.config/wofi/switcher-style.css" >"$style"
 
 # 表示用の行と、その行に対応するウィンドウアドレスの対応表を作る。
 # アドレスを行に埋め込むとwofi上に見えてしまうため、表示テキストとは分けて保持する。
