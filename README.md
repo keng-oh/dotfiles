@@ -1,8 +1,11 @@
 # KENG's dotfiles
 
-chezmoi + pacman/paru による開発環境設定
+chezmoi による開発環境設定
 
-対応環境: Arch Linux (CachyOS) + Hyprland
+対応環境:
+
+- デスクトップ: Arch Linux (CachyOS) + Hyprland(pacman / paru)
+- サーバー: Debian / Ubuntu 系(apt + mise。デスクトップ用の設定は配置されない)
 
 ## セットアップ(新規マシン)
 
@@ -54,7 +57,7 @@ dotfiles/
 │   ├── private_dot_ssh/         # SSH 設定と公開鍵(秘密鍵は 1Password)
 │   ├── .chezmoiscripts/         # セットアップスクリプト(run_once / run_onchange)
 │   └── dot_config/
-│       ├── packages/            # パッケージリスト(pacman.txt / aur.txt)
+│       ├── packages/            # パッケージリスト(pacman.txt / aur.txt / apt.txt)
 │       ├── hypr/                # Hyprland・hypridle・電源メニュー・壁紙
 │       ├── waybar/ wofi/ swaync/  # デスクトップ UI
 │       ├── wezterm/ zellij/     # ターミナル
@@ -67,6 +70,7 @@ dotfiles/
 
 - 公式リポジトリ(CachyOS 含む)→ `home/dot_config/packages/pacman.txt`
 - AUR のみ → `home/dot_config/packages/aur.txt`
+- Debian / Ubuntu 系 → `home/dot_config/packages/apt.txt`(apt に無いものは `home/dot_config/mise/config.toml`)
 - リストに追記して `make switch` すると自動でインストールされる
 - Tailscale は公式スクリプト経由(`run_once_after_20-tailscale.sh`)
 - OBS の NDI プラグインは版を固定するため専用スクリプト(`run_onchange_after_75-obs-ndi.sh`)
@@ -86,5 +90,6 @@ dotfiles/
 | `SUPER + ALT + H/J/K/L`   | ウィンドウリサイズ               |
 | `SUPER + 1〜0`            | ワークスペース切替               |
 | `SUPER + SHIFT + 1〜0`    | ウィンドウをワークスペースへ移動 |
+| `SUPER + CTRL + SHIFT + H/L` | ウィンドウを前後のワークスペースへ移動 |
 | `SUPER + CTRL + L`        | スクリーンロック                 |
 | `Print`                   | スクリーンショット(範囲選択)     |
