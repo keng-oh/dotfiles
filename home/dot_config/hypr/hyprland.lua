@@ -189,7 +189,6 @@ local M       = mod
 local MS      = mod .. " + SHIFT"
 local MC      = mod .. " + CTRL"
 local MA      = mod .. " + ALT"
-local MCS     = mod .. " + CTRL + SHIFT"
 
 -- アプリ起動
 hl.bind(key("Return", M), hl.dsp.exec_cmd(terminal))
@@ -208,9 +207,6 @@ hl.bind(key("S", MS), hl.dsp.window.move({ workspace = "special:magic" }))
 -- クリップボード履歴
 hl.bind(key("V", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-history.sh"))
 
--- スクリーンロック(CTRL+L に変更:$mod+l はフォーカス移動と競合するため)
-hl.bind(key("L", MC), hl.dsp.exec_cmd("hyprlock"))
-
 -- vim キーの方向
 local dirs = { H = "left", L = "right", K = "up", J = "down" }
 
@@ -220,9 +216,9 @@ for k, d in pairs(dirs) do
     hl.bind(key(k, MS), hl.dsp.window.move({ direction = d }))
 end
 
--- ウィンドウを前後のワークスペースへ移動(SUPER+CTRL+L はロックなので SHIFT も足す)
-hl.bind(key("H", MCS), hl.dsp.window.move({ workspace = "-1" }))
-hl.bind(key("L", MCS), hl.dsp.window.move({ workspace = "+1" }))
+-- ウィンドウを前後のワークスペースへ移動
+hl.bind(key("H", MC), hl.dsp.window.move({ workspace = "-1" }))
+hl.bind(key("L", MC), hl.dsp.window.move({ workspace = "+1" }))
 
 -- ウィンドウリサイズ(リピート可)
 hl.bind(key("H", MA), hl.dsp.window.resize({ x = -30, y = 0,   relative = true }), { repeating = true })

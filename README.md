@@ -90,6 +90,5 @@ dotfiles/
 | `SUPER + ALT + H/J/K/L`   | ウィンドウリサイズ               |
 | `SUPER + 1〜0`            | ワークスペース切替               |
 | `SUPER + SHIFT + 1〜0`    | ウィンドウをワークスペースへ移動 |
-| `SUPER + CTRL + SHIFT + H/L` | ウィンドウを前後のワークスペースへ移動 |
-| `SUPER + CTRL + L`        | スクリーンロック                 |
+| `SUPER + CTRL + H/L`      | ウィンドウを前後のワークスペースへ移動 |
 | `Print`                   | スクリーンショット(範囲選択)     |
