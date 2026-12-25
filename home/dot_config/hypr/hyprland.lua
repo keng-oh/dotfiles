@@ -203,8 +203,7 @@ hl.bind(key("S", M), hl.dsp.workspace.toggle_special("magic"))
 hl.bind(key("S", MS), hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- クリップボード履歴
-hl.bind(key("V", M), hl.dsp.exec_cmd(
-    "cliphist list | env GTK_IM_MODULE=gtk-im-context-simple wofi --dmenu | cliphist decode | wl-copy && sleep 0.3 && wl-paste | wtype -"))
+hl.bind(key("V", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-history.sh"))
 
 -- スクリーンロック(CTRL+L に変更:$mod+l はフォーカス移動と競合するため)
 hl.bind(key("L", MC), hl.dsp.exec_cmd("hyprlock"))
