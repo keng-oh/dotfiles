@@ -123,6 +123,7 @@ Ubuntu / Pop!_OS、Raspberry Pi OS、macOS などが対象になりうる。
 |---|---|
 | `pve01` | Proxmox VE 8 / Debian 12 / amd64。自宅サーバー。root運用 |
 | `rpi-home` | Debian 13 trixie / arm64 |
+| `develop` | Ubuntu 24.04 / amd64。pve01 上の開発用 VM。`dev` ユーザーで運用 |
 
 新しいマシンに展開したら、ここに1行足す。マシン固有の注意点があれば
 `doc/<マシン名>.md` に書き、**そのマシンで作業する前に読む**(現在は1つも無い)。
