@@ -116,25 +116,45 @@
   "tray": {
     "spacing": 8
   },
-  "custom/app-wezterm": {
-    "format": "",
-    "on-click": "wezterm",
-    "tooltip-format": "wezterm"
+  "image#app-wezterm": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/org.wezfurlong.wezterm.svg 'WezTerm'",
+    "size": 28,
+    "on-click": "wezterm"
   },
-  "custom/app-chrome": {
-    "format": "",
-    "on-click": "google-chrome-stable",
-    "tooltip-format": "google-chrome-stable"
+  "image#app-chrome": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/google-chrome.svg 'Chrome'",
+    "size": 28,
+    "on-click": "google-chrome-stable"
   },
-  "custom/app-files": {
-    "format": "󰉋",
-    "on-click": "dolphin",
-    "tooltip-format": "dolphin"
+  "image#app-files": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/org.kde.dolphin.svg 'Dolphin'",
+    "size": 28,
+    "on-click": "dolphin"
   },
-  "custom/app-code": {
-    "format": "󰨞",
-    "on-click": "code",
-    "tooltip-format": "code"
+  "image#app-code": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/vscode.svg 'VSCode'",
+    "size": 28,
+    "on-click": "code"
+  },
+  "image#app-obsidian": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/obsidian.svg 'Obsidian'",
+    "size": 28,
+    "on-click": "obsidian"
+  },
+  "image#app-discord": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/discord.svg 'Discord'",
+    "size": 28,
+    "on-click": "discord"
+  },
+  "image#app-obs": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/com.obsproject.Studio.svg 'OBS Studio'",
+    "size": 28,
+    "on-click": "obs"
+  },
+  "image#app-spotify": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/spotify-client.svg 'Spotify'",
+    "size": 28,
+    "on-click": "spotify"
   },
   "wlr/taskbar": {
     "format": "{icon}",
@@ -165,25 +185,6 @@
     "format": "󰅍",
     "on-click": "~/.config/hypr/scripts/clipboard-history.sh",
     "tooltip-format": "クリップボード履歴"
-  },
-  "custom/media-prev": {
-    "format": "󰒮",
-    "on-click": "playerctl previous",
-    "tooltip-format": "前へ"
-  },
-  "mpris": {
-    "format": "{status_icon}",
-    "status-icons": {
-      "playing": "󰏤",
-      "paused": "󰐊",
-      "stopped": "󰐊"
-    },
-    "tooltip-format": "{title}\n{artist}"
-  },
-  "custom/media-next": {
-    "format": "󰒭",
-    "on-click": "playerctl next",
-    "tooltip-format": "次へ"
   },
   "custom/cat": {
     "exec": "~/.config/waybar/scripts/cat.sh",

@@ -37,10 +37,14 @@
     "spacing": 4,
     "include": "~/.config/waybar/modules.json",
     "modules-left": [
-      "custom/app-wezterm",
-      "custom/app-chrome",
-      "custom/app-files",
-      "custom/app-code"
+      "image#app-wezterm",
+      "image#app-chrome",
+      "image#app-files",
+      "image#app-code",
+      "image#app-obsidian",
+      "image#app-discord",
+      "image#app-obs",
+      "image#app-spotify"
     ],
     "modules-center": [
       "wlr/taskbar"
@@ -67,11 +71,6 @@
       "custom/updates",
       "disk",
       "systemd-failed-units"
-    ],
-    "modules-left": [
-      "custom/media-prev",
-      "mpris",
-      "custom/media-next"
     ],
     "modules-center": [
       "custom/cat"

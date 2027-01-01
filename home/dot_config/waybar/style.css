@@ -155,11 +155,26 @@ tooltip label {
   padding: 4px 0;
 }
 
-.side-right .modules-left,
+/* 開いているアプリが無いとき、空の枠だけが残らないようにする */
+.side-left .modules-center {
+  padding: 0;
+}
+
 .side-right .modules-center,
 .side-right .modules-right {
   margin: 6px 6px 6px 0;
   padding: 4px 0;
+}
+
+/* アプリの起動ボタン(アイコンは Papirus)。幅は 28 + padding 6 + margin 6 = 40px */
+.side-left #image {
+  padding: 5px 3px;
+  margin: 1px 3px;
+  border-radius: 8px;
+}
+
+.side-left #image:hover {
+  background: rgba(137, 180, 250, 0.15);
 }
 
 #custom-updates,
@@ -204,17 +219,10 @@ tooltip label {
   color: #f38ba8;
 }
 
-#custom-app-wezterm,
-#custom-app-chrome,
-#custom-app-files,
-#custom-app-code,
 #custom-ai,
 #custom-cheatsheet,
 #custom-screenshot,
-#custom-clipboard,
-#custom-media-prev,
-#custom-media-next,
-#mpris {
+#custom-clipboard {
   font-size: 22px;
   padding: 6px 0;
   margin: 0 3px;
@@ -223,17 +231,10 @@ tooltip label {
   border-radius: 8px;
 }
 
-#custom-app-wezterm:hover,
-#custom-app-chrome:hover,
-#custom-app-files:hover,
-#custom-app-code:hover,
 #custom-ai:hover,
 #custom-cheatsheet:hover,
 #custom-screenshot:hover,
-#custom-clipboard:hover,
-#custom-media-prev:hover,
-#custom-media-next:hover,
-#mpris:hover {
+#custom-clipboard:hover {
   background: rgba(137, 180, 250, 0.15);
 }
 
