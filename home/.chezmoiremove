@@ -23,3 +23,6 @@
 .claude/skills/issue-run
 .claude/skills/issue-setup
 .claude/skills/wiki-tidy
+
+# 電源メニューを wofi のポップアップに置き換えたため
+.config/wlogout

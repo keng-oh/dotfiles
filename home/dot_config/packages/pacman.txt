@@ -120,7 +120,6 @@ papirus-icon-theme
 
 # ディスプレイマネージャ
 sddm
-wlogout
 
 # Android 実機デバッグ
 android-udev

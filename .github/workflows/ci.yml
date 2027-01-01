@@ -35,7 +35,6 @@ jobs:
           # サーバープロファイルではデスクトップ系・SSH設定が除外されている
           test ! -e ~/.config/hypr
           test ! -e ~/.config/waybar
-          test ! -e ~/.config/wlogout
           test ! -e ~/.config/fcitx5
           test ! -e ~/.ssh/config
           # delta設定はArch専用(無い環境でgitが壊れないこと)

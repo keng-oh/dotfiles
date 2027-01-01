@@ -1,39 +1,62 @@
 #!/usr/bin/env bash
-# ボタンを正方形・横並びにするため、フォーカス中のモニターの実効サイズから
-# 表示領域を動的計算してwlogoutを絞り込む。
-# 上下はwlogout独自の--margin-top/bottom、左右はCSS paddingで制御する
-# (--margin-left/rightだと左右が非対称にレンダリングされる問題があったため)
-read -r mon_w mon_h <<< "$(hyprctl monitors -j | jq -r '
-  .[] | select(.focused==true) |
-  if (.transform % 2 == 1)
-  then "\((.height/.scale)|floor) \((.width/.scale)|floor)"
-  else "\((.width/.scale)|floor) \((.height/.scale)|floor)"
-  end
-')"
+# 電源メニュー。上バー右端の電源ボタンのすぐ下に、小さなポップアップで出す。
+# もう一度ボタンを押すか、外側をクリックすると閉じる(後者は hyprland.lua 側の処理)。
+set -euo pipefail
 
-button_count=5
-button_size=200
+# 共通の style.css に、このメニューだけの差分(power-style.css)を重ねたもの
+style="${XDG_RUNTIME_DIR:-/tmp}/wofi-powermenu.css"
 
-row_w=$((button_count * button_size))
-padding_lr=$(( (mon_w - row_w) / 2 ))
-margin_tb=$(( (mon_h - button_size) / 2 ))
-[ "$padding_lr" -lt 0 ] && padding_lr=0
-[ "$margin_tb" -lt 0 ] && margin_tb=0
+# 選択履歴で並びが変わらないよう毎回消す(window-switcher.sh と同じ理由)
+cache="${XDG_RUNTIME_DIR:-/tmp}/wofi-powermenu"
+rm -f "$cache"
 
-tmp_css=$(mktemp --suffix=.css)
-trap 'rm -f "$tmp_css"' EXIT
+# 既に開いていれば閉じるだけ(トグル)
+if pkill -f -- "--style $style" 2>/dev/null; then
+  exit 0
+fi
+# 開いている間にボタンを押すと、先に hyprland.lua が「外側クリック」として閉じ、
+# 直後にこのスクリプトが呼ばれて開き直してしまう。閉じた直後(400ms以内)は開かない
+closed="${XDG_RUNTIME_DIR:-/tmp}/wofi-powermenu.closed"
+if [ -s "$closed" ] && [ $(($(date +%s%3N) - $(<"$closed"))) -lt 400 ]; then
+  exit 0
+fi
+cat "$HOME/.config/wofi/style.css" "$HOME/.config/wofi/power-style.css" >"$style"
 
-cat "$HOME/.config/wlogout/style.css" > "$tmp_css"
-cat >> "$tmp_css" <<EOF
-window {
-  padding-left: ${padding_lr}px;
-  padding-right: ${padding_lr}px;
-}
-EOF
+items=(
+  "󰌾  ロック"
+  "󰍃  ログアウト"
+  "󰒲  スリープ"
+  "󰜉  再起動"
+  "󰐥  シャットダウン"
+)
 
-wlogout \
-  --layout "$HOME/.config/wlogout/layout.json" \
-  --css "$tmp_css" \
-  --buttons-per-row 5 \
-  --margin-top "$margin_tb" \
-  --margin-bottom "$margin_tb"
+# wofi の位置は、縦バーなどが確保した幅を除いた領域が基準になる。
+# メインモニターでも電源ボタンの真下に来るよう、右側の確保幅だけ戻す
+reserved=$(hyprctl monitors -j | jq -r 'first(.[] | select(.focused) | .reserved[2]) // 0')
+
+# Esc や外側クリックで閉じたときは空になる(終了コードは 0 のこともある)
+selected=$(printf '%s\n' "${items[@]}" | wofi \
+  --dmenu \
+  --width 210 \
+  --lines "${#items[@]}" \
+  --no-actions \
+  --location top_right \
+  --xoffset "$((reserved - 14))" \
+  --yoffset 4 \
+  --define hide_search=true \
+  --define single_click=true \
+  --cache-file "$cache" \
+  --style "$style") || true
+
+if [ -z "$selected" ]; then
+  date +%s%3N >"$closed"
+  exit 0
+fi
+
+case "$selected" in
+  *ロック) hyprlock ;;
+  *ログアウト) hyprctl dispatch 'hl.dsp.exit()' ;;
+  *スリープ) systemctl suspend ;;
+  *再起動) systemctl reboot ;;
+  *シャットダウン) systemctl poweroff ;;
+esac

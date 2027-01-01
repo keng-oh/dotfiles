@@ -1,0 +1,27 @@
+/* 電源メニュー(powermenu.sh)だけの差分。
+   style.css の後ろに連結して使うので、違う値だけを書く */
+
+* {
+  font-size: 15px;
+}
+
+window {
+  border-color: #f38ba8;
+  border-radius: 12px;
+}
+
+#inner-box {
+  margin: 4px;
+}
+
+/* wofi が --lines から決める高さに収め、スクロールバーを出さない */
+#entry {
+  padding: 5px 10px;
+  margin: 1px 0;
+}
+
+#entry:selected,
+#entry:hover {
+  background-color: rgba(243, 139, 168, 0.15);
+  color: #f38ba8;
+}
