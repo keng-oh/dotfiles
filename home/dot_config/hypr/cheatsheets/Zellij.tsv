@@ -1,0 +1,32 @@
+# 標準プリセット(default)から抜粋。確認: zellij setup --dump-keybinds default
+Ctrl g	ロック / 解除(キーをアプリに渡す)
+Ctrl q	Zellij を終了
+Alt n	新しいペイン
+Alt f	フローティングペインの表示切替
+Alt h / j / k / l	ペイン移動(左右は端でタブ移動)
+Alt + / -	ペインを拡大 / 縮小
+Alt [ / ]	レイアウトを切り替え
+Alt i / o	タブを左 / 右へ移動
+Ctrl p → n	ペイン: 新規
+Ctrl p → d / r	ペイン: 下 / 右に分割
+Ctrl p → x	ペイン: 閉じる
+Ctrl p → f	ペイン: 全画面
+Ctrl p → w	ペイン: フローティング表示切替
+Ctrl p → e	ペイン: 埋め込み / フローティング切替
+Ctrl p → c	ペイン: 名前を変更
+Ctrl t → n	タブ: 新規
+Ctrl t → x	タブ: 閉じる
+Ctrl t → r	タブ: 名前を変更
+Ctrl t → h / l	タブ: 前 / 次
+Ctrl t → 1〜9	タブ: 番号で移動
+Ctrl t → s	タブ: 全ペインへ同時入力
+Ctrl n → h / j / k / l	リサイズ: その方向へ広げる(大文字で縮める)
+Ctrl h → h / j / k / l	ペインの位置を移動
+Ctrl s → j / k	スクロール: 下 / 上
+Ctrl s → d / u	スクロール: 半ページ下 / 上
+Ctrl s → s	スクロール: 検索(n / p で次 / 前)
+Ctrl s → e	スクロール: 履歴をエディタで開く
+Ctrl o → d	セッション: デタッチ
+Ctrl o → w	セッション: 一覧
+Ctrl o → r	セッション: 名前を変更
+Esc / Enter	通常モードに戻る

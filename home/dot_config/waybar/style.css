@@ -69,11 +69,6 @@ tooltip label {
   color: #cdd6f4;
 }
 
-#window {
-  padding: 0 10px;
-  color: #a6adc8;
-}
-
 #idle_inhibitor {
   padding: 0 10px;
   color: #6c7086;
@@ -146,4 +141,113 @@ tooltip label {
 
 #custom-power:hover {
   background: rgba(243, 139, 168, 0.15);
+}
+
+/* メインモニター左右の縦バー(config の name: "side-left" / "side-right")。
+   幅は左右 47px ずつ。合計 94px は、上バー 46px と合わせて1枚表示の
+   ウィンドウが 16:9 になる値。
+   上バーの高さや Hyprland の gaps_out / border_size を変えたら計算し直す:
+   合計幅 = (2560 - 16) - (1440 - 上バーの高さ - 16) * 16 / 9 */
+.side-left .modules-left,
+.side-left .modules-center,
+.side-left .modules-right {
+  margin: 6px 0 6px 6px;
+  padding: 4px 0;
+}
+
+/* 開いているアプリが無いとき、空の枠だけが残らないようにする */
+.side-left .modules-center {
+  padding: 0;
+}
+
+.side-right .modules-center,
+.side-right .modules-right {
+  margin: 6px 6px 6px 0;
+  padding: 4px 0;
+}
+
+/* アプリの起動ボタン(アイコンは Papirus)。幅は 28 + padding 6 + margin 6 = 40px */
+.side-left #image {
+  padding: 5px 3px;
+  margin: 1px 3px;
+  border-radius: 8px;
+}
+
+.side-left #image:hover {
+  background: rgba(137, 180, 250, 0.15);
+}
+
+#custom-updates,
+#disk,
+#systemd-failed-units {
+  padding: 6px 0;
+  min-width: 41px;
+  color: #cdd6f4;
+}
+
+#custom-updates {
+  color: #89b4fa;
+}
+
+#disk.warning {
+  color: #fab387;
+}
+
+#disk.critical,
+#systemd-failed-units {
+  color: #f38ba8;
+}
+
+/* 猫(cat.sh)。7文字 x 3行が 41px に収まる文字サイズにしている */
+#custom-cat {
+  font-size: 10px;
+  min-width: 41px;
+  padding: 4px 0;
+  color: #cba6f7;
+}
+
+#custom-cat.sleep,
+#custom-cat.sleepy {
+  color: #bac2de;
+}
+
+#custom-cat.busy {
+  color: #fab387;
+}
+
+#custom-cat.hot {
+  color: #f38ba8;
+}
+
+#custom-ai,
+#custom-cheatsheet,
+#custom-screenshot,
+#custom-clipboard {
+  font-size: 22px;
+  padding: 6px 0;
+  margin: 0 3px;
+  min-width: 35px; /* バー幅 47 - 左余白 6 - 左右 margin 6。custom は align が効かず左に寄るため */
+  color: #cdd6f4;
+  border-radius: 8px;
+}
+
+#custom-ai:hover,
+#custom-cheatsheet:hover,
+#custom-screenshot:hover,
+#custom-clipboard:hover {
+  background: rgba(137, 180, 250, 0.15);
+}
+
+#taskbar button {
+  padding: 6px 0;
+  margin: 2px 3px;
+  border-radius: 8px;
+}
+
+#taskbar button.active {
+  background: rgba(137, 180, 250, 0.2);
+}
+
+#taskbar button:hover {
+  background: rgba(137, 180, 250, 0.1);
 }

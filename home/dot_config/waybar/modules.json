@@ -1,0 +1,222 @@
+{
+  "battery": {
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% 󰂄",
+    "format-icons": [
+      "󰁺",
+      "󰁼",
+      "󰁾",
+      "󰂀",
+      "󰂂",
+      "󰁹"
+    ],
+    "states": {
+      "critical": 15,
+      "warning": 30
+    }
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪"
+    },
+    "tooltip-format-activated": "スリープ防止: 有効",
+    "tooltip-format-deactivated": "スリープ防止: 無効"
+  },
+  "custom/tailscale": {
+    "exec": "$HOME/.config/waybar/scripts/tailscale-status.sh",
+    "return-type": "json",
+    "interval": 5,
+    "format": "{}"
+  },
+  "custom/docker": {
+    "exec": "$HOME/.config/waybar/scripts/docker-status.sh",
+    "return-type": "json",
+    "interval": 10,
+    "format": "{}"
+  },
+  "cpu": {
+    "format": "{usage}% 󰘚",
+    "interval": 3,
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "on-click": "wezterm start -- btop",
+    "tooltip": false
+  },
+  "memory": {
+    "format": "{percentage}% 󰍛",
+    "interval": 3,
+    "states": {
+      "warning": 70,
+      "critical": 90
+    },
+    "on-click": "wezterm start -- btop",
+    "tooltip-format": "{used:0.1f} / {total:0.1f} GiB"
+  },
+  "temperature": {
+    "format": "{temperatureC}°C 󰔏",
+    "interval": 3,
+    "critical-threshold": 85,
+    "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+    "input-filename": "temp1_input",
+    "tooltip": false
+  },
+  "clock": {
+    "format": "{:%H:%M}",
+    "format-alt": "{:%Y-%m-%d (%a) %H:%M}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+  "custom/notification": {
+    "escape": true,
+    "exec": "swaync-client -swb",
+    "exec-if": "which swaync-client",
+    "format": "{icon}",
+    "format-icons": {
+      "dnd-none": "󰂛",
+      "dnd-notification": "󰂛",
+      "none": "󰂜",
+      "notification": "󰂚"
+    },
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "return-type": "json",
+    "tooltip": false
+  },
+  "custom/power": {
+    "format": "󰐥",
+    "on-click": "$HOME/.config/hypr/scripts/powermenu.sh",
+    "tooltip": false
+  },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate"
+  },
+  "network": {
+    "interval": 3,
+    "format-disconnected": "󰤭",
+    "format-ethernet": "󰈀 {bandwidthDownBytes} 󰇚 {bandwidthUpBytes} 󰕒",
+    "format-wifi": "{essid} 󰤨 {bandwidthDownBytes} 󰇚 {bandwidthUpBytes} 󰕒",
+    "tooltip-format-wifi": "{signalStrength}%"
+  },
+  "pulseaudio": {
+    "format": "{volume}% {icon}",
+    "format-icons": {
+      "default": [
+        "󰕿",
+        "󰖀",
+        "󰕾"
+      ]
+    },
+    "format-muted": "󰸈",
+    "on-click": "pavucontrol"
+  },
+  "tray": {
+    "spacing": 8
+  },
+  "image#app-wezterm": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/org.wezfurlong.wezterm.svg 'WezTerm'",
+    "size": 28,
+    "on-click": "wezterm"
+  },
+  "image#app-chrome": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/google-chrome.svg 'Chrome'",
+    "size": 28,
+    "on-click": "google-chrome-stable"
+  },
+  "image#app-files": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/org.kde.dolphin.svg 'Dolphin'",
+    "size": 28,
+    "on-click": "dolphin"
+  },
+  "image#app-code": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/vscode.svg 'VSCode'",
+    "size": 28,
+    "on-click": "code"
+  },
+  "image#app-obsidian": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/obsidian.svg 'Obsidian'",
+    "size": 28,
+    "on-click": "obsidian"
+  },
+  "image#app-discord": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/discord.svg 'Discord'",
+    "size": 28,
+    "on-click": "discord"
+  },
+  "image#app-obs": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/com.obsproject.Studio.svg 'OBS Studio'",
+    "size": 28,
+    "on-click": "obs"
+  },
+  "image#app-spotify": {
+    "exec": "printf '%s\\n' /usr/share/icons/Papirus/64x64/apps/spotify-client.svg 'Spotify'",
+    "size": 28,
+    "on-click": "spotify"
+  },
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 32,
+    "all-outputs": false,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close"
+  },
+  "custom/ai": {
+    "format": "󰚩",
+    "on-click": "~/.config/hypr/scripts/ai-toggle.sh desktop",
+    "on-click-right": "~/.config/hypr/scripts/ai-toggle.sh code",
+    "tooltip-format": "AIチャット\n左: Claude Desktop / 右: Claude Code"
+  },
+  "custom/cheatsheet": {
+    "format": "󰋖",
+    "on-click": "~/.config/hypr/scripts/cheatsheet.sh",
+    "tooltip-format": "ショートカット一覧"
+  },
+  "custom/screenshot": {
+    "format": "󰄀",
+    "on-click": "grimblast copysave area ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png",
+    "on-click-right": "grimblast copysave screen ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png",
+    "tooltip-format": "スクショ\n左: 範囲選択 / 右: 画面全体"
+  },
+  "custom/clipboard": {
+    "format": "󰅍",
+    "on-click": "~/.config/hypr/scripts/clipboard-history.sh",
+    "tooltip-format": "クリップボード履歴"
+  },
+  "custom/cat": {
+    "exec": "~/.config/waybar/scripts/cat.sh",
+    "return-type": "json",
+    "interval": 3,
+    "format": "{}",
+    "on-click": "~/.config/waybar/scripts/cat.sh talk"
+  },
+  "custom/updates": {
+    "exec": "~/.config/waybar/scripts/updates.sh",
+    "return-type": "json",
+    "interval": 3600,
+    "signal": 8,
+    "format": "{}",
+    "justify": "center",
+    "on-click": "wezterm start -- bash -c 'paru; pkill -RTMIN+8 -x waybar; read -rp \"Enter で閉じる\"'"
+  },
+  "disk": {
+    "path": "/",
+    "interval": 60,
+    "format": "󰋊\n{percentage_used}%",
+    "justify": "center",
+    "states": {
+      "warning": 80,
+      "critical": 90
+    },
+    "tooltip-format": "{path}: {used} / {total}(空き {free})"
+  },
+  "systemd-failed-units": {
+    "format": "󰀦\n{nr_failed}",
+    "hide-on-ok": true,
+    "justify": "center",
+    "on-click": "wezterm start -- bash -c 'systemctl --failed; systemctl --user --failed; read -rp \"Enter で閉じる\"'"
+  }
+}

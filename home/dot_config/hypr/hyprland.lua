@@ -190,89 +190,124 @@ local MS      = mod .. " + SHIFT"
 local MC      = mod .. " + CTRL"
 local MA      = mod .. " + ALT"
 
+-- description は cheatsheet.sh(Super+/ と縦バーの ? ボタン)の一覧に出る
+
 -- アプリ起動
-hl.bind(key("Return", M), hl.dsp.exec_cmd(terminal))
-hl.bind(key("R", M), hl.dsp.exec_cmd(launcher))
-hl.bind(key("B", M), hl.dsp.exec_cmd(browser))
-hl.bind(key("E", M), hl.dsp.exec_cmd(filemanager))
-hl.bind(key("Q", M), hl.dsp.window.close())
-hl.bind(key("M", M), hl.dsp.exit())
-hl.bind(key("F", M), hl.dsp.window.fullscreen())
-hl.bind(key("F", MS), hl.dsp.window.float({ action = "toggle" }))
-hl.bind(key("P", M), hl.dsp.window.pseudo())          -- dwindle
-hl.bind(key("X", M), hl.dsp.layout("togglesplit"))   -- 分割方向を反転(横⇔縦)
-hl.bind(key("S", M), hl.dsp.workspace.toggle_special("magic"))
-hl.bind(key("S", MS), hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(key("Return", M), hl.dsp.exec_cmd(terminal), { description = "ターミナル" })
+hl.bind(key("R", M), hl.dsp.exec_cmd(launcher), { description = "ランチャー" })
+hl.bind(key("B", M), hl.dsp.exec_cmd(browser), { description = "ブラウザ" })
+hl.bind(key("E", M), hl.dsp.exec_cmd(filemanager), { description = "ファイルマネージャ" })
+hl.bind(key("Q", M), hl.dsp.window.close(), { description = "ウィンドウを閉じる" })
+hl.bind(key("M", M), hl.dsp.exit(), { description = "Hyprland を終了(ログアウト)" })
+hl.bind(key("F", M), hl.dsp.window.fullscreen(), { description = "全画面" })
+hl.bind(key("F", MS), hl.dsp.window.float({ action = "toggle" }), { description = "フローティング切替" })
+hl.bind(key("P", M), hl.dsp.window.pseudo(), { description = "疑似タイル切替" })          -- dwindle
+hl.bind(key("X", M), hl.dsp.layout("togglesplit"), { description = "分割方向を反転(横⇔縦)" })
+hl.bind(key("S", M), hl.dsp.workspace.toggle_special("magic"), { description = "特殊ワークスペースを開閉" })
+hl.bind(key("S", MS), hl.dsp.window.move({ workspace = "special:magic" }), { description = "特殊ワークスペースへ移す" })
 
 -- クリップボード履歴
-hl.bind(key("V", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-history.sh"))
+hl.bind(key("V", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/clipboard-history.sh"), { description = "クリップボード履歴" })
+
+-- ショートカット一覧 / AIチャット(縦バーのボタンと同じもの)
+hl.bind(key("slash", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/cheatsheet.sh"), { description = "ショートカット一覧" })
+hl.bind(key("A", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/ai-toggle.sh desktop"), { description = "AIチャット(Claude Desktop)" })
+hl.bind(key("A", MS), hl.dsp.exec_cmd("~/.config/hypr/scripts/ai-toggle.sh code"), { description = "AIチャット(Claude Code)" })
 
 -- vim キーの方向
 local dirs = { H = "left", L = "right", K = "up", J = "down" }
+local dir_names = { left = "左", right = "右", up = "上", down = "下" }
 
 -- フォーカス移動 / ウィンドウ移動
 for k, d in pairs(dirs) do
-    hl.bind(key(k, M), hl.dsp.focus({ direction = d }))
-    hl.bind(key(k, MS), hl.dsp.window.move({ direction = d }))
+    hl.bind(key(k, M), hl.dsp.focus({ direction = d }), { description = dir_names[d] .. "のウィンドウへ" })
+    hl.bind(key(k, MS), hl.dsp.window.move({ direction = d }), { description = "ウィンドウを" .. dir_names[d] .. "へ移動" })
 end
 
 -- ウィンドウを前後のワークスペースへ移動
-hl.bind(key("H", MC), hl.dsp.window.move({ workspace = "-1" }))
-hl.bind(key("L", MC), hl.dsp.window.move({ workspace = "+1" }))
+hl.bind(key("H", MC), hl.dsp.window.move({ workspace = "-1" }), { description = "前のワークスペースへ移す" })
+hl.bind(key("L", MC), hl.dsp.window.move({ workspace = "+1" }), { description = "次のワークスペースへ移す" })
 
 -- ウィンドウリサイズ(リピート可)
-hl.bind(key("H", MA), hl.dsp.window.resize({ x = -30, y = 0,   relative = true }), { repeating = true })
-hl.bind(key("L", MA), hl.dsp.window.resize({ x = 30,  y = 0,   relative = true }), { repeating = true })
-hl.bind(key("K", MA), hl.dsp.window.resize({ x = 0,   y = -30, relative = true }), { repeating = true })
-hl.bind(key("J", MA), hl.dsp.window.resize({ x = 0,   y = 30,  relative = true }), { repeating = true })
+hl.bind(key("H", MA), hl.dsp.window.resize({ x = -30, y = 0,   relative = true }), { repeating = true, description = "幅を縮める" })
+hl.bind(key("L", MA), hl.dsp.window.resize({ x = 30,  y = 0,   relative = true }), { repeating = true, description = "幅を広げる" })
+hl.bind(key("K", MA), hl.dsp.window.resize({ x = 0,   y = -30, relative = true }), { repeating = true, description = "高さを縮める" })
+hl.bind(key("J", MA), hl.dsp.window.resize({ x = 0,   y = 30,  relative = true }), { repeating = true, description = "高さを広げる" })
 
 -- ワークスペース切替(直前のワークスペースへ)
 -- kb_optionsでAlt/Superを入れ替えているため、$mod(SUPER)はスペース左隣の物理キー。
 -- Tabはウィンドウ切替に使うので、こちらはその真上のグレイヴキーに置く(Macの⌘`相当)
-hl.bind(key("grave", M), hl.dsp.focus({ workspace = "previous" }))
+hl.bind(key("grave", M), hl.dsp.focus({ workspace = "previous" }), { description = "直前のワークスペースへ" })
 
 -- ウィンドウ切替(ワークスペースをまたいで固定順に巡回)
 -- 標準のcycle_nextは同一ワークスペース内しか回らないためスクリプトを使う
-hl.bind(key("Tab", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/alttab.sh next"))
-hl.bind(key("Tab", MS), hl.dsp.exec_cmd("~/.config/hypr/scripts/alttab.sh prev"))
+hl.bind(key("Tab", M), hl.dsp.exec_cmd("~/.config/hypr/scripts/alttab.sh next"), { description = "次のウィンドウ" })
+hl.bind(key("Tab", MS), hl.dsp.exec_cmd("~/.config/hypr/scripts/alttab.sh prev"), { description = "前のウィンドウ" })
 
 -- ウィンドウ一覧を中央に出して選択する(目で探したいとき用)
-hl.bind(key("Tab", MC), hl.dsp.exec_cmd("~/.config/hypr/scripts/window-switcher.sh"))
+hl.bind(key("Tab", MC), hl.dsp.exec_cmd("~/.config/hypr/scripts/window-switcher.sh"), { description = "ウィンドウ一覧" })
 
 -- ワークスペース切替 / ウィンドウをワークスペースへ移動(0 は 10)
 for i = 1, 10 do
     local k = tostring(i % 10)
-    hl.bind(key(k, M), hl.dsp.focus({ workspace = i }))
-    hl.bind(key(k, MS), hl.dsp.window.move({ workspace = i }))
+    hl.bind(key(k, M), hl.dsp.focus({ workspace = i }), { description = "ワークスペース " .. i .. " へ" })
+    hl.bind(key(k, MS), hl.dsp.window.move({ workspace = i }), { description = "ワークスペース " .. i .. " へ移す" })
 end
 
 -- スクロールでワークスペース移動
-hl.bind(key("mouse_down", M), hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(key("mouse_up", M), hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(key("mouse_down", M), hl.dsp.focus({ workspace = "e+1" }), { description = "次のワークスペースへ(スクロール)" })
+hl.bind(key("mouse_up", M), hl.dsp.focus({ workspace = "e-1" }), { description = "前のワークスペースへ(スクロール)" })
 
 -- マウスでウィンドウ操作
-hl.bind(key("mouse:272", M), hl.dsp.window.drag(), { mouse = true })
-hl.bind(key("mouse:273", M), hl.dsp.window.resize(), { mouse = true })
+hl.bind(key("mouse:272", M), hl.dsp.window.drag(), { mouse = true, description = "ウィンドウを移動(左ドラッグ)" })
+hl.bind(key("mouse:273", M), hl.dsp.window.resize(), { mouse = true, description = "ウィンドウをリサイズ(右ドラッグ)" })
+
+-- wofi のメニュー(ランチャー・クリップボード履歴など)を、外側のクリックで閉じる。
+-- wofi はキーボードフォーカスを占有するので、外をクリックしてもフォーカスが外れず、
+-- wofi 自身の close_on_focus_loss は効かない。
+-- 普段のクリックに影響しないよう、wofi が出ている間だけ有効にする
+local wofi_click = hl.bind("mouse:272", function()
+    local pos = hl.get_cursor_pos()
+    if not pos then return end
+    for _, l in ipairs(hl.get_layers({ namespace = "wofi" })) do
+        local inside = pos.x >= l.x and pos.x < l.x + l.w and pos.y >= l.y and pos.y < l.y + l.h
+        if not inside then hl.exec_cmd("kill " .. l.pid) end
+    end
+end, { non_consuming = true })
+wofi_click:set_enabled(false)
+hl.on("layer.opened", function(l)
+    if l.namespace == "wofi" then wofi_click:set_enabled(true) end
+end)
+hl.on("layer.closed", function(l)
+    if l.namespace == "wofi" then wofi_click:set_enabled(false) end
+end)
 
 -- スクリーンショット
 local shot = "~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png"
-hl.bind("Print", hl.dsp.exec_cmd("grimblast copysave area " .. shot))
-hl.bind(key("Print", M), hl.dsp.exec_cmd("grimblast copysave active " .. shot))
-hl.bind(key("Print", MS), hl.dsp.exec_cmd("grimblast copysave screen " .. shot))
+hl.bind("Print", hl.dsp.exec_cmd("grimblast copysave area " .. shot), { description = "スクショ: 範囲選択" })
+hl.bind(key("Print", M), hl.dsp.exec_cmd("grimblast copysave active " .. shot), { description = "スクショ: アクティブウィンドウ" })
+hl.bind(key("Print", MS), hl.dsp.exec_cmd("grimblast copysave screen " .. shot), { description = "スクショ: 画面全体" })
 
 -- 音量
-local el = { locked = true, repeating = true }
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), el)
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), el)
-hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
-hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
-hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"))
-hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"))
-hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"))
+local function el(desc)
+    return { locked = true, repeating = true, description = desc }
+end
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), el("音量を上げる"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), el("音量を下げる"))
+hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { description = "ミュート切替" })
+hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { description = "マイクのミュート切替" })
+hl.bind("XF86AudioPlay",        hl.dsp.exec_cmd("playerctl play-pause"), { description = "再生 / 一時停止" })
+hl.bind("XF86AudioNext",        hl.dsp.exec_cmd("playerctl next"), { description = "次の曲" })
+hl.bind("XF86AudioPrev",        hl.dsp.exec_cmd("playerctl previous"), { description = "前の曲" })
 
 -- 輝度
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"), el)
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), el)
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"), el("画面を明るく"))
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), el("画面を暗く"))
+
+-- AIチャットは下の画面が見えるよう、余白を広く取って重ねる
+for _, ws in ipairs({ "special:ai", "special:ai-code" }) do
+    hl.workspace_rule({ workspace = ws, gaps_out = 100 })
+end
 
 --------------------
 --- WINDOW RULES ---
